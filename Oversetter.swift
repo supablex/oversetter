@@ -537,7 +537,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !panel.isVisible { showWindow() }
+        showWindow()
         return true
     }
 
@@ -639,7 +639,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
     private func buildPanel() {
         panel = TranslatorPanel(
             contentRect: NSRect(x: 0, y: 0, width: 600, height: 340),
-            styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
+            styleMask: [.titled, .closable, .resizable, .fullSizeContentView, .nonactivatingPanel],
             backing: .buffered, defer: false)
         panel.title = "Oversetter"
         panel.titleVisibility = .hidden
@@ -743,14 +743,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
         panel?.level = Preferences.alwaysOnTop ? .floating : .normal
     }
 
+    /// The panel is non-activating: it takes keyboard focus without activating the app, so it can appear on top of
+    /// other apps' full-screen Spaces and is not subject to macOS 14+ cooperative activation refusing the request.
     private func showWindow() {
-        activateApp()
-        panel.makeKeyAndOrderFront(nil)
+        if NSApp.isHidden { NSApp.unhideWithoutActivation() }
+        panel.orderFrontRegardless()
+        panel.makeKey()
         panel.makeFirstResponder(source)
     }
 
     private func hideWindow() {
         panel.orderOut(nil)
+        // When the app was never activated, focus already returns to the previous app; hiding is only needed otherwise.
+        guard NSApp.isActive else { return }
         let otherWindowsVisible = NSApp.windows.contains { $0 !== panel && $0.isVisible && $0.styleMask.contains(.titled) }
         if !otherWindowsVisible { NSApp.hide(nil) }
     }
