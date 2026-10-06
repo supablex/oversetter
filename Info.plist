@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>tr</string>
+	<key>CFBundleExecutable</key><string>Oversetter</string>
+	<key>CFBundleIdentifier</key><string>com.gurayyilmaz.oversetter</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>Oversetter</string>
+	<key>CFBundleDisplayName</key><string>Oversetter</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.1.0</string>
+	<key>CFBundleVersion</key><string>2</string>
+	<key>CFBundleIconFile</key><string>Oversetter</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSHumanReadableCopyright</key><string>© 2026 Güray Yılmaz</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>Oversetter ile Çevir</string></dict>
+			<key>NSMessage</key><string>translateSelection</string>
+			<key>NSPortName</key><string>Oversetter</string>
+			<key>NSSendTypes</key>
+			<array><string>public.utf8-plain-text</string></array>
+			<key>NSRequiredContext</key><dict/>
+		</dict>
+	</array>
+</dict>
+</plist>
